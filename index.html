@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Nido, reservado directo · Propuesta web">
+<meta property="og:description" content="Web moderna, reservas con pago en línea, calendarios sincronizados con Airbnb, Booking y Expedia, y panel de administración para El Nido Acacias.">
+<meta name="theme-color" content="#0F1A14">
+<meta name="robots" content="noindex">
+<title>Propuesta El Nido Acacias</title>
+<meta name="description" content="Propuesta de página web con reservas directas, calendarios sincronizados, área del huésped, panel y estadísticas para El Nido Acacias, ecohotel en Acacías, Meta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Young+Serif&display=swap">
+<style>
+/* Layout: brochure corto en tres pliegos. Portada con maqueta viva de la web, cuadrícula bento con los seis módulos (cada uno es una demo visual con una sola línea de texto) y pliego nocturno con inversión y cierre. Hilo visual: aves del llano (Azulejo, Canario, Colibrí). */
+:root{
+  --paper:#F1F3EC;
+  --paper-2:#E5E9DE;
+  --card:#FBFCF8;
+  --ink:#14201A;
+  --ink-2:#3E4C44;
+  --muted:#65736A;
+  --line:#D0D7CA;
+  --accent:#0B6B4A;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#D3E8DC;
+  --hl:#E9B949;
+  --hl-ink:#1B1606;
+  --azulejo:#2F6DBA;
+  --canario:#C08A0E;
+  --colibri:#0E8A5F;
+  --ota:#C3CBBC;
+  --frame:#101813;
+  --frame-2:#1D2822;
+  --frame-ink:#9FB0A5;
+  --night:#0F1A14;
+  --night-2:#18271E;
+  --night-ink:#EAF0E7;
+  --night-muted:#A3B5A9;
+  --night-line:#33463A;
+  --shadow:0 1px 2px rgb(20 32 26 / .06),0 18px 40px -18px rgb(20 32 26 / .28);
+  --f-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-latin:"Newsreader",Georgia,"Times New Roman",serif;
+  --t-hero:clamp(2.8rem,6.4vw,5.2rem);
+  --t-2xl:clamp(2rem,4.2vw,3.1rem);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1511;--paper-2:#131C17;--card:#18221C;--ink:#E4EAE1;--ink-2:#B7C3BA;--muted:#8E9C92;--line:#2B3830;
+    --accent:#3DBB8A;--accent-ink:#04130C;--accent-soft:#173A2C;--hl:#D2A534;--hl-ink:#1B1606;
+    --azulejo:#5A8FD6;--canario:#B98912;--colibri:#26A87A;--ota:#3A4A40;
+    --frame:#050906;--frame-2:#141C17;--frame-ink:#8FA195;
+    --night:#09100C;--night-2:#121D17;--night-ink:#EAF0E7;--night-muted:#9DB0A4;--night-line:#2A3B31;
+    --shadow:0 1px 2px rgb(0 0 0 / .35),0 18px 40px -18px rgb(0 0 0 / .7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1511;--paper-2:#131C17;--card:#18221C;--ink:#E4EAE1;--ink-2:#B7C3BA;--muted:#8E9C92;--line:#2B3830;
+  --accent:#3DBB8A;--accent-ink:#04130C;--accent-soft:#173A2C;--hl:#D2A534;--hl-ink:#1B1606;
+  --azulejo:#5A8FD6;--canario:#B98912;--colibri:#26A87A;--ota:#3A4A40;
+  --frame:#050906;--frame-2:#141C17;--frame-ink:#8FA195;
+  --night:#09100C;--night-2:#121D17;--night-ink:#EAF0E7;--night-muted:#9DB0A4;--night-line:#2A3B31;
+  --shadow:0 1px 2px rgb(0 0 0 / .35),0 18px 40px -18px rgb(0 0 0 / .7);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+img{max-width:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,h4{text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+section[id]{scroll-margin-top:68px}
+
+/* ---------- Encabezado ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in oklab,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:1.12rem;text-decoration:none;white-space:nowrap}
+.brand-mark{display:inline-flex;gap:3px}
+.brand-mark i{width:7px;height:7px;border-radius:50%;background:var(--azulejo)}
+.brand-mark i:nth-child(2){background:var(--canario)}
+.brand-mark i:nth-child(3){background:var(--colibri)}
+.brand-sub{font-family:var(--f-body);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-left:10px;border-left:1px solid var(--line)}
+.top-nav{display:flex;gap:6px;align-items:center}
+.top-nav a{font-size:.86rem;text-decoration:none;padding:.45em .9em;border-radius:999px;color:var(--ink-2)}
+.top-nav a:hover{background:var(--paper-2)}
+.top-nav a.top-cta{background:var(--ink);color:var(--paper);font-weight:600}
+@media (max-width:640px){.top-nav a:not(.top-cta){display:none}}
+@media (max-width:440px){.brand-sub{display:none}}
+
+.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:.9em}
+h1{font-family:var(--f-display);font-weight:400;font-size:var(--t-hero);line-height:.98;letter-spacing:-.02em;margin:0 0 .35em}
+h2{font-family:var(--f-display);font-weight:400;font-size:var(--t-2xl);line-height:1.04;letter-spacing:-.012em;margin:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:var(--ink);color:var(--paper);padding:.8em 1.3em;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--ink);font-size:.9rem;cursor:pointer;transition:transform .2s,opacity .2s;line-height:1.2}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:.55em 1em;font-size:.82rem}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ---------- Portada ---------- */
+.hero{padding-block:clamp(32px,5vw,72px) clamp(56px,7vw,96px);overflow-x:clip}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.4fr);gap:clamp(32px,5vw,72px);align-items:center}
+.mark{position:relative;display:inline-block;white-space:nowrap}
+.mark svg{position:absolute;left:-2%;bottom:-.1em;width:104%;height:.24em;overflow:visible}
+.mark path{fill:none;stroke:var(--hl);stroke-width:5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.hero-line{font-size:1.2rem;color:var(--ink-2);max-width:34ch}
+.price-chip{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:10px 10px 10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:var(--shadow);flex-wrap:wrap}
+.price-chip s{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.price-chip b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1}
+.price-chip small{font-size:.72rem;color:var(--muted);letter-spacing:.1em;font-weight:700}
+.price-chip a{font-size:.82rem}
+.hero-visual{position:relative}
+@media (max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+
+.device{border-radius:18px;background:var(--frame);overflow:hidden;box-shadow:var(--shadow),0 40px 80px -40px rgb(0 0 0 / .45)}
+.device-bar{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.dots{display:inline-flex;gap:6px;flex:none}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--frame-2)}
+.url{flex:1;max-width:300px;margin-inline:auto;text-align:center;font-size:.74rem;color:var(--frame-ink);background:var(--frame-2);border-radius:999px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.device-screen{position:relative;aspect-ratio:16/10.5;container-type:inline-size;overflow:hidden;background:#101B36;max-width:100%}
+.device-screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.site-nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:3cqw 4cqw;color:#FFF6E8;font-size:clamp(10px,1.6cqw,14px)}
+.site-logo{font-family:var(--f-display);font-size:clamp(15px,2.9cqw,26px);line-height:1;display:flex;align-items:baseline;gap:.4em}
+.site-logo small{font-family:var(--f-body);font-size:.42em;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.site-links{display:flex;gap:2.6cqw;opacity:.9}
+.site-cta{border:1px solid rgb(255 246 232 / .6);padding:.45em 1.1em;border-radius:999px;white-space:nowrap}
+.site-hero{position:absolute;left:4cqw;top:15cqw;max-width:50cqw;color:#FFF6E8}
+.site-kicker{font-size:clamp(9px,1.4cqw,12px);letter-spacing:.22em;text-transform:uppercase;opacity:.85;margin:0 0 1.2cqw}
+.site-title{font-family:var(--f-display);font-size:5.2cqw;line-height:1.03;margin:0;text-wrap:balance;text-shadow:0 2px 24px rgb(0 0 0 / .35)}
+.site-book{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:2cqw;background:rgb(251 250 244 / .94);color:#14201A;border-radius:2.2cqw;padding:1.6cqw 1.6cqw 1.6cqw 2.6cqw;font-size:clamp(9px,1.6cqw,14px);box-shadow:0 10px 30px rgb(0 0 0 / .3);line-height:1.3}
+.site-book small{display:block;font-size:.78em;color:#5E6B62;text-transform:uppercase;letter-spacing:.1em}
+.site-book b{font-weight:700;white-space:nowrap}
+.site-book-btn{background:#0B6B4A;color:#fff;border-radius:1.4cqw;padding:1.2cqw 2.2cqw;font-weight:700;white-space:nowrap;text-align:center}
+@container (max-width:470px){
+  .site-links{display:none}
+  .site-hero{top:17cqw;max-width:62cqw}
+  .site-title{font-size:6.6cqw}
+  .site-book{grid-template-columns:minmax(0,1fr) auto;padding:2.4cqw 2.4cqw 2.4cqw 3.4cqw;gap:2.4cqw;border-radius:3cqw}
+  .site-book > div:nth-child(2),.site-book > div:nth-child(3){display:none}
+  .site-book-btn{padding:2.4cqw 3.4cqw;border-radius:2.4cqw}
+}
+@media (max-width:640px){.device-screen{aspect-ratio:4/4.6}}
+
+.chips-float{list-style:none;margin:0;padding:0}
+.cf{position:absolute;display:flex;gap:.55em;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.5em .95em;font-size:.8rem;font-weight:600;box-shadow:var(--shadow);white-space:nowrap}
+.cf i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.cf-1{top:-16px;left:-14px}
+.cf-2{right:-14px;top:40%}
+.cf-3{bottom:-18px;left:14%}
+.cf-2 i{background:var(--hl)}
+.cf-3 i{background:var(--azulejo)}
+@media (max-width:700px){
+  .chips-float{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .cf{position:static;white-space:normal}
+}
+
+/* ---------- Bento de módulos ---------- */
+.sec{padding-block:clamp(56px,7vw,96px)}
+.sec.alt{background:var(--paper-2)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,36px)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.tile{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.t-web{grid-column:span 7}
+.t-cal{grid-column:span 5}
+.t-stats{grid-column:1/-1}
+.tile-txt{padding:18px 20px 14px;display:flex;flex-direction:column;gap:2px}
+.tile-txt h3{font-family:var(--f-display);font-weight:400;font-size:1.32rem;margin:0;line-height:1.15;display:flex;align-items:center;gap:10px}
+.tile-txt p{color:var(--muted);font-size:.88rem}
+.tag-n{font-family:var(--f-body);font-size:.68rem;font-weight:800;letter-spacing:.06em;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent-soft);color:var(--ink);flex:none}
+.tile-vis{flex:1;margin:0 10px 10px;border-radius:16px;background:var(--paper-2);padding:18px;display:flex;flex-direction:column;justify-content:center;min-width:0;container-type:inline-size;position:relative}
+@media (max-width:1020px){
+  .t-web,.t-cal,.t-panel{grid-column:1/-1}
+  .tile{grid-column:span 6}
+}
+@media (max-width:680px){.tile,.t-panel{grid-column:1/-1}}
+
+.demo-tag{display:flex;gap:.5em;align-items:center;font-size:.74rem;color:var(--muted);margin-top:12px}
+.demo-tag::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px dashed var(--muted);flex:none}
+
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:.38em .8em;border-radius:999px;font-weight:600;font-size:.8rem;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.45em;align-items:center}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.dot-b{width:8px;height:8px;border-radius:50%;background:var(--b);flex:none;display:inline-block}
+
+/* Web: cabañas */
+.cabins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cabin{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s;min-width:0}
+.cabin:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cabin-art{aspect-ratio:1/1;max-width:100%;background:linear-gradient(165deg,color-mix(in oklab,var(--b) 32%,var(--card)),color-mix(in oklab,var(--b) 6%,var(--card)));display:grid;place-items:center;color:var(--b)}
+.cabin-art svg{width:56%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cabin:hover .cabin-art svg{transform:translateY(-6px) rotate(-6deg)}
+.cabin-body{padding:12px 14px 14px}
+.cabin h4{font-family:var(--f-display);font-weight:400;font-size:1.15rem;margin:0;line-height:1.1}
+.latin{font-family:var(--f-latin);font-style:italic;color:var(--muted);font-size:.88rem}
+.cabin-price{margin-top:8px;font-size:.78rem;color:var(--muted)}
+.cabin-price b{color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums;border-radius:4px}
+.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:var(--hl);color:var(--hl-ink)}100%{background:transparent}}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.feat span{font-size:.74rem;font-weight:600;padding:.3em .7em;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+@container (max-width:460px){
+  .cabins{grid-template-columns:minmax(0,1fr)}
+  .cabin{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center}
+  .cabin-art{aspect-ratio:auto;height:100%;min-height:84px}
+}
+
+/* Calendario */
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cal-month{font-weight:700;font-size:.92rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-dow{font-size:.64rem;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.cal-day{aspect-ratio:1/.92;border-radius:8px;background:var(--card);border:1px solid var(--line);padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:.76rem;min-width:0;overflow:hidden}
+.cal-num{display:flex;align-items:center;gap:3px;font-weight:600}
+.hol-dot{width:6px;height:6px;border-radius:50%;background:var(--hl);display:inline-block}
+.cal-day.ota{background:repeating-linear-gradient(135deg,var(--ota) 0 2px,transparent 2px 7px),var(--paper-2)}
+.cal-day.web{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cal-day.new{box-shadow:0 0 0 2px var(--hl);animation:pop .6s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(.8)}100%{transform:none}}
+.cal-src{font-size:.58rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.74rem;color:var(--ink-2)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:13px;height:13px;border-radius:4px;border:1px solid var(--line);display:inline-block}
+.sw.ota{background:repeating-linear-gradient(135deg,var(--ota) 0 2px,transparent 2px 5px),var(--paper-2)}
+.sw.web{background:var(--accent);border-color:var(--accent)}
+.sync{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.sync-chip{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:.35em .7em;border-radius:999px;border:1px dashed var(--line);color:var(--muted);transition:background .3s,color .3s,border-color .3s}
+.sync-chip.on{background:var(--accent-soft);color:var(--ink);border-style:solid;border-color:transparent}
+.sync-chip.on::before{content:"";width:5px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg) translateY(-1px)}
+@container (max-width:380px){.cal-src{display:none}.cal-day{font-size:.7rem}}
+
+/* Pago */
+.co{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.co-top{display:flex;gap:12px;align-items:center}
+.co-thumb{width:52px;height:52px;border-radius:12px;flex:none;display:grid;place-items:center;color:var(--b);background:linear-gradient(165deg,color-mix(in oklab,var(--b) 32%,var(--card)),color-mix(in oklab,var(--b) 8%,var(--card)))}
+.co-thumb svg{width:36px;height:auto}
+.co-name{font-weight:700;font-size:.95rem}
+.co-sub{font-size:.78rem;color:var(--muted)}
+.co-total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+.co-total span{font-size:.82rem;color:var(--muted)}
+.co-total b{font-family:var(--f-display);font-weight:400;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;border:0;padding:0}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip span{display:inline-block;padding:.4em .75em;border:1px solid var(--line);border-radius:9px;font-weight:600;font-size:.76rem;background:var(--card)}
+.chip input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.okline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.8rem;font-weight:600}
+.ic{width:20px;height:20px;border-radius:50%;flex:none;position:relative;background:var(--accent-soft)}
+.ic::after{content:"";position:absolute;left:7px;top:4px;width:5px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
+
+/* Teléfono */
+.phone{width:min(236px,100%);margin-inline:auto;background:var(--frame);border-radius:36px;padding:8px;box-shadow:var(--shadow),0 24px 50px -24px rgb(0 0 0 / .5)}
+.phone-screen{background:var(--paper);border-radius:29px;overflow:hidden;height:400px;display:flex;flex-direction:column}
+.ph-status{display:flex;justify-content:center;padding:9px 0 4px}
+.ph-notch{width:70px;height:18px;background:var(--frame);border-radius:999px}
+.ph-app{padding:6px 14px 14px;flex:1;display:flex;flex-direction:column}
+.ph-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.logo-sm{font-family:var(--f-display);font-size:1.05rem;line-height:1}
+.ph-code{font-size:.64rem;font-weight:700;letter-spacing:.05em;padding:.3em .5em;border-radius:6px;background:var(--paper-2);font-variant-numeric:tabular-nums}
+.ph-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.ph-card-art{height:74px;display:grid;place-items:center;color:var(--b);background:linear-gradient(165deg,color-mix(in oklab,var(--b) 32%,var(--card)),color-mix(in oklab,var(--b) 6%,var(--card)))}
+.ph-card-art svg{height:50px;width:auto}
+.ph-card h4{font-family:var(--f-display);font-weight:400;font-size:1.05rem;margin:9px 12px 2px}
+.ph-dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:0;padding:4px 12px 12px}
+.ph-dl dt{font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.ph-dl dd{margin:0;font-weight:600;font-size:.78rem}
+.pill{display:inline-flex;align-items:center;gap:.4em;font-size:.68rem;font-weight:700;padding:.22em .6em;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.pill.ok{background:var(--accent-soft);color:var(--ink)}
+.pill.wait{background:color-mix(in oklab,var(--hl) 32%,var(--card));color:var(--ink)}
+.pill.no{background:var(--paper-2);color:var(--ink-2)}
+.ph-banner{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.72rem;font-weight:600;margin-bottom:10px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.ph-h{font-family:var(--f-display);font-size:1.15rem;margin:4px 0 12px;line-height:1.15}
+.ph-opts{display:grid;gap:7px}
+.ph-opt{display:flex;align-items:center;gap:10px;padding:.7em .8em;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:.84rem;cursor:pointer;text-align:left;width:100%}
+.ph-opt:hover{border-color:var(--accent)}
+.ph-opt i{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ph-back{background:none;border:0;color:var(--accent);font-weight:700;padding:0;cursor:pointer;font-size:.8rem;align-self:flex-start}
+.ph-sent{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:10px}
+.ph-sent-ic{width:58px;height:58px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center}
+.ph-sent-ic svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ph-sent .ph-h{margin:0}
+.ph-sent small{font-size:.76rem;color:var(--muted)}
+
+/* Panel */
+.adm{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.adm-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.74rem;color:var(--muted)}
+.adm-rows{padding:4px 14px}
+.adm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.adm-row:last-child{border-bottom:0}
+.adm-name{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.86rem;min-width:0;white-space:nowrap}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;transition:border-color .2s,box-shadow .2s;flex:none}
+.stepper button{width:30px;height:32px;border:0;background:transparent;font-size:1rem;cursor:pointer;color:var(--ink)}
+.stepper button:hover{background:var(--paper-2)}
+.stepper output{min-width:76px;text-align:center;font-weight:700;font-size:.82rem;font-variant-numeric:tabular-nums}
+.stepper.changed{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.adm-foot{padding:10px 14px 14px}
+.reqs{margin-top:12px;display:grid;gap:8px}
+.req{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.req.fresh{animation:flash 1.6s ease-out}
+.req-t{font-size:.78rem;font-weight:600;min-width:0}
+.req-t small{display:block;color:var(--muted);font-weight:700;font-size:.64rem;letter-spacing:.05em}
+
+/* Estadísticas */
+.stats{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) minmax(0,1.1fr);gap:14px;align-items:stretch}
+.kpis{display:grid;gap:10px}
+.kpi{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.kpi-l{font-size:.74rem;color:var(--muted)}
+.kpi-v{font-family:var(--f-display);font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi-v small{font-family:var(--f-body);font-size:.4em;font-weight:700;color:var(--accent);margin-left:.4em;vertical-align:.4em}
+.chart{margin:0;padding:14px 14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+.chart figcaption{font-weight:700;font-size:.84rem;margin-bottom:8px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
+.chart .bar{fill:var(--accent);transition:fill .2s}
+.chart .col.hover .bar{fill:color-mix(in oklab,var(--accent) 72%,var(--ink))}
+.chart .val{fill:var(--ink);font-weight:700;font-size:12px;font-family:var(--f-body)}
+.chart .hit{fill:transparent}
+.hbars{display:grid;gap:2px}
+.hbar{display:grid;grid-template-columns:96px minmax(0,1fr) 22px;gap:10px;align-items:center;padding:10px 0;border-radius:8px}
+.hbar.hover .hb-fill,.hbar:focus-visible .hb-fill{filter:brightness(.88)}
+.hb-name{font-size:.8rem;font-weight:600;white-space:nowrap}
+.hb-track{height:18px;position:relative;background:var(--paper);border-radius:0 4px 4px 0}
+.hb-fill{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--b);border-radius:0 4px 4px 0}
+.hb-val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;font-size:.86rem}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.78rem;padding:.45em .7em;border-radius:8px;white-space:nowrap;z-index:5;box-shadow:var(--shadow);line-height:1.35}
+@media (max-width:900px){
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:440px){.kpi{padding:10px}.kpi-v small{display:block;margin:2px 0 0}}
+
+/* ---------- Inversión + cierre ---------- */
+.night{background:var(--night);color:var(--night-ink);padding-block:clamp(64px,9vw,112px);overflow:hidden;
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 14%,rgb(255 246 228 / .7),transparent 60%),
+    radial-gradient(1px 1px at 22% 38%,rgb(255 246 228 / .5),transparent 60%),
+    radial-gradient(1.4px 1.4px at 41% 9%,rgb(255 246 228 / .6),transparent 60%),
+    radial-gradient(1px 1px at 63% 26%,rgb(255 246 228 / .45),transparent 60%),
+    radial-gradient(1.3px 1.3px at 78% 12%,rgb(255 246 228 / .65),transparent 60%),
+    radial-gradient(1px 1px at 91% 33%,rgb(255 246 228 / .5),transparent 60%),
+    radial-gradient(1px 1px at 55% 46%,rgb(255 246 228 / .35),transparent 60%),
+    radial-gradient(1.2px 1.2px at 13% 62%,rgb(255 246 228 / .35),transparent 60%);
+}
+.night .eyebrow{color:var(--hl)}
+.inv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.was{color:var(--night-muted);font-size:1rem;display:flex;gap:.7em;align-items:baseline}
+.was s{font-variant-numeric:tabular-nums;font-size:1.3rem;color:var(--night-ink);opacity:.75;text-decoration-thickness:2px;text-decoration-color:var(--hl)}
+.now{font-family:var(--f-display);font-size:clamp(3.2rem,8.4vw,6.6rem);line-height:.95;margin:.1em 0 .25em;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.now small{font-family:var(--f-body);font-size:.18em;letter-spacing:.16em;margin-left:.6em;color:var(--night-muted);font-weight:600;vertical-align:.9em}
+.save{display:inline-flex;background:var(--hl);color:var(--hl-ink);font-weight:700;padding:.45em 1em;border-radius:999px;font-size:.9rem}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;text-align:center;gap:8px}
+.tl::before{content:"";position:absolute;top:34px;left:16.6%;right:16.6%;border-top:2px dashed var(--night-line)}
+.tl-node{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;min-width:0}
+.tl-c{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-size:1.3rem;background:var(--night);border:2px dashed var(--night-line);color:var(--night-ink)}
+.tl-node.a .tl-c{background:var(--hl);border:0;color:var(--hl-ink)}
+.tl-node.mid .tl-c{border-style:solid;border-color:var(--night-ink)}
+.tl-node.mid .tl-c svg{width:28px;height:28px;fill:none;stroke:var(--night-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tl-v{font-family:var(--f-display);font-size:1.3rem;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:6px}
+.tl-k{font-size:.8rem;color:var(--night-muted)}
+.incl{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;justify-content:center}
+.incl span{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;padding:.45em .9em;border-radius:999px;background:var(--night-2);border:1px solid var(--night-line)}
+.incl span::before{content:"";width:5px;height:9px;border-right:2px solid var(--hl);border-bottom:2px solid var(--hl);transform:rotate(45deg) translateY(-2px)}
+.close{text-align:center;margin-top:clamp(64px,8vw,104px);padding-top:clamp(48px,6vw,72px);border-top:1px solid var(--night-line)}
+.close-birds{display:flex;justify-content:center;gap:18px;margin-bottom:18px}
+.close-birds svg{width:52px;height:auto}
+.close h2{font-size:clamp(2.2rem,5.6vw,4rem);max-width:16ch;margin-inline:auto}
+.close p{color:var(--night-muted);font-size:1.15rem;margin-top:12px}
+@media (max-width:900px){.inv-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:460px){.tl-c{width:56px;height:56px;font-size:1.1rem}.tl::before{top:28px}.tl-v{font-size:1.05rem}}
+
+.foot{padding-block:18px;font-size:.76rem;color:var(--muted);border-top:1px solid var(--line)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--paper);padding:.8em 1.15em;border-radius:12px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow);transition:opacity .3s,transform .3s;z-index:60;width:max-content;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:no-preference){
+  .ld{animation:ld .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 90ms)}
+  @keyframes ld{from{opacity:.15;transform:translateY(18px)}}
+  .mark path{animation:draw 1.1s .7s cubic-bezier(.6,.1,.2,1) both}
+  @keyframes draw{from{stroke-dashoffset:100}}
+  .cf{animation:bob 6s ease-in-out infinite}
+  .cf-2{animation-delay:-2s}
+  .cf-3{animation-delay:-4s}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  @supports (animation-timeline: view()){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes rv{from{transform:translateY(40px) scale(.985)}to{transform:none}}
+  }
+}
+@media (max-width:700px) and (prefers-reduced-motion:no-preference){.cf{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="g-bird" viewBox="0 0 64 48">
+    <path d="M15 27 L2 21 L5 33 Z"/>
+    <ellipse cx="30" cy="29" rx="17" ry="11.5"/>
+    <circle cx="45" cy="19" r="8.5"/>
+    <path d="M52.5 17 L62 19.5 L52.5 22 Z"/>
+    <path d="M20 26 Q31 15 41 27 Q30 32 20 26 Z" fill="rgb(255 255 255 / .28)"/>
+    <circle cx="47.5" cy="17" r="1.7" fill="#fff"/>
+    <path d="M27 40 L25 46 M34 40 L35 46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="g-colibri" viewBox="0 0 64 48">
+    <path d="M17 33 L3 42 L8 30 Z"/>
+    <ellipse cx="27" cy="29" rx="13" ry="7.5" transform="rotate(-22 27 29)"/>
+    <circle cx="39" cy="20" r="6.5"/>
+    <path d="M44.5 18.5 L63 14 L45 21.5 Z"/>
+    <path d="M27 24 Q16 2 35 6 Q35 17 31 25 Z" fill="rgb(255 255 255 / .3)"/>
+    <path d="M27 24 Q16 2 35 6 Q35 17 31 25 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="40.5" cy="18.5" r="1.5" fill="#fff"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>El Nido Acacias<span class="brand-sub">Propuesta web</span></a>
+    <nav class="top-nav" aria-label="Secciones">
+      <a href="#incluye">Qué incluye</a>
+      <a class="top-cta" href="#inversion">Inversión</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- ================= PORTADA ================= -->
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow ld" style="--i:0">Propuesta web · Ecohotel en Acacías, Meta</p>
+      <h1 id="t-hero" class="ld" style="--i:1">El Nido, reservado <span class="mark">directo.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M3 10 C 50 3, 120 2, 197 8"/></svg></span></h1>
+      <p class="hero-line ld" style="--i:2">Web moderna, reservas con pago en línea y todo bajo su control.</p>
+      <div class="price-chip ld" style="--i:3">
+        <s>$5.000.000</s>
+        <b>$3.500.000</b><small>COP</small>
+        <a class="btn sm" href="#inversion">Ver inversión</a>
+      </div>
+    </div>
+
+    <div class="hero-visual ld" style="--i:2">
+      <div class="device" role="img" aria-label="Vista previa de la nueva página web de El Nido: atardecer llanero con palmas de moriche, una cabaña iluminada y una barra de reserva.">
+        <div class="device-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">elnidoacacias.com</span></div>
+        <div class="device-screen" aria-hidden="true">
+          <canvas id="scene"></canvas>
+          <div class="site-nav">
+            <span class="site-logo">El Nido<small>ecohotel</small></span>
+            <span class="site-links"><span>Cabañas</span><span>Experiencias</span><span>Ubicación</span></span>
+            <span class="site-cta">Reservar</span>
+          </div>
+          <div class="site-hero">
+            <p class="site-kicker">Acacías · Meta</p>
+            <p class="site-title">Tres nidos para ver caer el sol sobre el llano</p>
+          </div>
+          <div class="site-book">
+            <div><small>Llegada</small><b>Sáb 14 nov</b></div>
+            <div><small>Salida</small><b>Lun 16 nov</b></div>
+            <div><small>Huéspedes</small><b>2 adultos</b></div>
+            <span class="site-book-btn">Ver disponibilidad</span>
+          </div>
+        </div>
+      </div>
+      <ul class="chips-float">
+        <li class="cf cf-1"><i></i>Airbnb, Booking y Expedia conectados</li>
+        <li class="cf cf-2"><i></i>Pago con su pasarela</li>
+        <li class="cf cf-3"><i></i>Precios en dos clics</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUÉ INCLUYE ================= -->
+<section class="sec alt" id="incluye" aria-labelledby="t-inc">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="eyebrow">Qué incluye</p><h2 id="t-inc">Seis piezas, un solo sistema</h2></div>
+      <p class="demo-tag" style="margin:0">Toque las demos · datos de ejemplo</p>
+    </div>
+
+    <div class="bento">
+      <!-- 1. Web -->
+      <article class="tile t-web rv">
+        <div class="tile-txt"><h3><span class="tag-n">1</span>Página web completa</h3><p>Cabañas, fotos, experiencias, políticas y ubicación.</p></div>
+        <div class="tile-vis">
+          <div class="cabins">
+            <div class="cabin" style="--b:var(--azulejo)">
+              <div class="cabin-art"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#g-bird"/></svg></div>
+              <div class="cabin-body"><h4>Nido Azulejo</h4><p class="latin">Thraupis episcopus</p><p class="cabin-price">Desde <b data-price="azulejo">$320.000</b></p></div>
+            </div>
+            <div class="cabin" style="--b:var(--canario)">
+              <div class="cabin-art"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#g-bird"/></svg></div>
+              <div class="cabin-body"><h4>Nido Canario</h4><p class="latin">Sicalis flaveola</p><p class="cabin-price">Desde <b data-price="canario">$290.000</b></p></div>
+            </div>
+            <div class="cabin" style="--b:var(--colibri)">
+              <div class="cabin-art"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#g-colibri"/></svg></div>
+              <div class="cabin-body"><h4>Nido Colibrí</h4><p class="latin">Trochilidae</p><p class="cabin-price">Desde <b data-price="colibri">$520.000</b></p></div>
+            </div>
+          </div>
+          <div class="feat"><span>Animaciones modernas</span><span>Perfecta en celular</span><span>Pet friendly</span><span>WhatsApp</span><span>Lista para Google</span></div>
+        </div>
+      </article>
+
+      <!-- 2. Calendario -->
+      <article class="tile t-cal rv" id="cal">
+        <div class="tile-txt"><h3><span class="tag-n">2</span>Calendarios sincronizados</h3><p>Airbnb, Booking y Expedia en uno. Cero reservas dobles.</p></div>
+        <div class="tile-vis">
+          <div class="cal-top">
+            <span class="cal-month">Noviembre 2026</span>
+            <div class="seg" role="tablist" aria-label="Cabaña">
+              <button type="button" role="tab" id="ct-azulejo" aria-selected="true" data-cab="azulejo"><i class="dot-b" style="--b:var(--azulejo)"></i>Azulejo</button>
+              <button type="button" role="tab" id="ct-canario" aria-selected="false" data-cab="canario"><i class="dot-b" style="--b:var(--canario)"></i>Canario</button>
+              <button type="button" role="tab" id="ct-colibri" aria-selected="false" data-cab="colibri"><i class="dot-b" style="--b:var(--colibri)"></i>Colibrí</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-legend"><span><i class="sw ota"></i>Plataformas</span><span><i class="sw web"></i>Su web</span><span><i class="hol-dot"></i>Festivo</span></div>
+          <div class="sync">
+            <button type="button" class="btn sm accent" id="sim-btn">Simular reserva en Airbnb</button>
+            <span class="sync-chip" data-s="0">Booking</span>
+            <span class="sync-chip" data-s="1">Expedia</span>
+            <span class="sync-chip" data-s="2">Web</span>
+          </div>
+          <p class="sr" id="sync-live" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <!-- 3. Pago -->
+      <article class="tile t-pay rv">
+        <div class="tile-txt"><h3><span class="tag-n">3</span>Pago directo</h3><p>Con su pasarela, sin comisión de plataformas.</p></div>
+        <div class="tile-vis">
+          <div class="co">
+            <div class="co-top">
+              <div class="co-thumb" style="--b:var(--colibri)"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#g-colibri"/></svg></div>
+              <div><p class="co-name">Nido Colibrí</p><p class="co-sub">14 al 16 nov · 2 noches</p></div>
+            </div>
+            <div class="co-total"><span>Total</span><b id="co-total">$1.040.000</b></div>
+            <fieldset class="chips">
+              <legend class="sr">Pasarela de pago</legend>
+              <label class="chip"><input type="radio" name="gw" id="gw-wompi" value="Wompi" checked><span>Wompi</span></label>
+              <label class="chip"><input type="radio" name="gw" id="gw-mp" value="Mercado Pago"><span>Mercado Pago</span></label>
+              <label class="chip"><input type="radio" name="gw" id="gw-payu" value="PayU"><span>PayU</span></label>
+              <label class="chip"><input type="radio" name="gw" id="gw-bold" value="Bold"><span>Bold</span></label>
+            </fieldset>
+            <button type="button" class="btn accent block" id="co-pay">Pagar con Wompi</button>
+            <p class="okline" id="co-ok" hidden><span class="ic" aria-hidden="true"></span>Reserva NID-2481 confirmada</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Huésped -->
+      <article class="tile t-guest rv">
+        <div class="tile-txt"><h3><span class="tag-n">4</span>Área del huésped</h3><p>El huésped pide cambios; ustedes aprueban.</p></div>
+        <div class="tile-vis">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="ph-status" aria-hidden="true"><span class="ph-notch"></span></div>
+              <div class="ph-app">
+                <div class="ph-head"><span class="logo-sm">El Nido</span><span class="ph-code">NID-2481</span></div>
+
+                <div id="g-view">
+                  <div class="ph-card" style="--b:var(--colibri)">
+                    <div class="ph-card-art"><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#g-colibri"/></svg></div>
+                    <h4>Nido Colibrí</h4>
+                    <dl class="ph-dl">
+                      <div><dt>Llegada</dt><dd>Sáb 14 nov</dd></div>
+                      <div><dt>Salida</dt><dd>Lun 16 nov</dd></div>
+                      <div><dt>Huéspedes</dt><dd>4</dd></div>
+                      <div><dt>Pago</dt><dd><span class="pill ok">Completo</span></dd></div>
+                    </dl>
+                  </div>
+                  <div class="ph-banner" id="g-banner" hidden><span id="g-banner-t">Cambio solicitado</span><span class="pill wait" id="g-banner-pill">En revisión</span></div>
+                  <button type="button" class="btn accent block sm" id="g-open">Solicitar un cambio</button>
+                </div>
+
+                <div id="g-opts" hidden>
+                  <button type="button" class="ph-back" id="g-back">‹ Volver</button>
+                  <p class="ph-h">¿Qué quiere cambiar?</p>
+                  <div class="ph-opts">
+                    <button type="button" class="ph-opt" data-type="Cambio de fechas"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10 H20 M9 3 V7 M15 3 V7"/></svg></i>Fechas</button>
+                    <button type="button" class="ph-opt" data-type="Más huéspedes"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19 C3 15 15 15 15 19 M15 15.5 C18 15 21 16 21 19"/></svg></i>Huéspedes</button>
+                    <button type="button" class="ph-opt" data-type="Llevar mascota"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="10" r="1.6"/><circle cx="11" cy="6.5" r="1.6"/><circle cx="15.5" cy="7.5" r="1.6"/><circle cx="18" cy="11.5" r="1.6"/><path d="M8.5 17 C9 13 15 12 16 16 C16.5 19 9 20 8.5 17 Z"/></svg></i>Mascota</button>
+                  </div>
+                </div>
+
+                <div id="g-sent" class="ph-sent" hidden>
+                  <div class="ph-sent-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17 L19 7"/></svg></div>
+                  <p class="ph-h">Solicitud enviada</p>
+                  <span class="pill wait" id="gs-state">En revisión</span>
+                  <small id="gs-type">Cambio de fechas</small>
+                  <button type="button" class="btn ghost sm" id="g-return">Ver mi reserva</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Panel -->
+      <article class="tile t-panel rv">
+        <div class="tile-txt"><h3><span class="tag-n">5</span>Panel de administración</h3><p>Precios, fotos y políticas en dos clics.</p></div>
+        <div class="tile-vis">
+          <div class="adm">
+            <div class="adm-top"><span class="logo-sm">El Nido</span><span>Precio por noche</span></div>
+            <div class="adm-rows">
+              <div class="adm-row"><span class="adm-name"><i class="dot-b" style="--b:var(--azulejo)"></i>Azulejo</span><span class="stepper" data-key="azulejo"><button type="button" aria-label="Bajar precio de Nido Azulejo">−</button><output>$320.000</output><button type="button" aria-label="Subir precio de Nido Azulejo">+</button></span></div>
+              <div class="adm-row"><span class="adm-name"><i class="dot-b" style="--b:var(--canario)"></i>Canario</span><span class="stepper" data-key="canario"><button type="button" aria-label="Bajar precio de Nido Canario">−</button><output>$290.000</output><button type="button" aria-label="Subir precio de Nido Canario">+</button></span></div>
+              <div class="adm-row"><span class="adm-name"><i class="dot-b" style="--b:var(--colibri)"></i>Colibrí</span><span class="stepper" data-key="colibri"><button type="button" aria-label="Bajar precio de Nido Colibrí">−</button><output>$520.000</output><button type="button" aria-label="Subir precio de Nido Colibrí">+</button></span></div>
+            </div>
+            <div class="adm-foot"><button type="button" class="btn sm accent block" id="price-pub" disabled>Publicar en la web</button></div>
+          </div>
+          <div class="reqs" id="reqs"></div>
+        </div>
+      </article>
+
+      <!-- 6. Estadísticas -->
+      <article class="tile t-stats rv" id="dash">
+        <div class="tile-txt"><h3><span class="tag-n">6</span>Estadísticas</h3><p>Lo que les deja la web, mes a mes.</p></div>
+        <div class="tile-vis">
+          <div class="stats">
+            <div class="kpis">
+              <div class="kpi"><p class="kpi-l">Reservas web</p><p class="kpi-v">18<small>+5</small></p></div>
+              <div class="kpi"><p class="kpi-l">Ingresos web</p><p class="kpi-v">$13,3 M</p></div>
+              <div class="kpi"><p class="kpi-l">Ocupación</p><p class="kpi-v">71%</p></div>
+            </div>
+            <figure class="chart"><figcaption>Reservas por la web</figcaption><div id="ch-month"></div></figure>
+            <figure class="chart"><figcaption>Noviembre por cabaña</figcaption><div class="hbars" id="ch-cab"></div></figure>
+          </div>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INVERSIÓN + CIERRE ================= -->
+<section class="night" id="inversion" aria-labelledby="t-inv">
+  <div class="wrap">
+    <div class="inv-grid">
+      <div class="rv">
+        <p class="eyebrow" id="t-inv">Inversión</p>
+        <p class="was"><span>Valor comercial</span><s>$5.000.000</s></p>
+        <p class="now">$3.500.000<small>COP</small></p>
+        <span class="save">Ahorran $1.500.000</span>
+      </div>
+      <div class="rv">
+        <div class="tl" role="list" aria-label="Forma de pago">
+          <div class="tl-node a" role="listitem"><span class="tl-c">50%</span><span class="tl-v">$1.750.000</span><span class="tl-k">Para iniciar</span></div>
+          <div class="tl-node mid" role="listitem"><span class="tl-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 L4 12 L9 17 M15 7 L20 12 L15 17"/></svg></span><span class="tl-v">Construimos</span><span class="tl-k">Diseño y desarrollo</span></div>
+          <div class="tl-node" role="listitem"><span class="tl-c">50%</span><span class="tl-v">$1.750.000</span><span class="tl-k">Al entregar</span></div>
+        </div>
+        <div class="incl" aria-label="Incluye">
+          <span>Web moderna</span><span>Reservas directas</span><span>Calendarios sincronizados</span><span>Área del huésped</span><span>Panel</span><span>Estadísticas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="close rv">
+      <div class="close-birds" aria-hidden="true">
+        <svg viewBox="0 0 64 48" style="color:var(--azulejo)"><use href="#g-bird"/></svg>
+        <svg viewBox="0 0 64 48" style="color:var(--canario)"><use href="#g-bird"/></svg>
+        <svg viewBox="0 0 64 48" style="color:var(--colibri)"><use href="#g-colibri"/></svg>
+      </div>
+      <h2>¿Construimos la web de El Nido?</h2>
+      <p>Con el primer 50% arrancamos.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">Propuesta para El Nido Acacias · Octubre de 2026 · Precios, reservas y estadísticas de las demos son de ejemplo.</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+  function cop(n){ return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+  var toastEl = $('#toast'), toastT = 0, toastH = 0;
+  function toast(msg){
+    clearTimeout(toastT); clearTimeout(toastH);
+    toastEl.textContent = msg; toastEl.hidden = false;
+    toastEl.classList.remove('show'); void toastEl.offsetWidth; toastEl.classList.add('show');
+    toastT = setTimeout(function(){ toastEl.classList.remove('show'); toastH = setTimeout(function(){ toastEl.hidden = true; }, 320); }, 2600);
+  }
+
+  /* ---------- Escena del llano ---------- */
+  function initScene(){
+    var cv = $('#scene'); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'); if (!ctx) return;
+    var W = 1, H = 1, stars = [], raf = 0, running = false, INK = '#0A120D';
+    var PALMS = [
+      {x:.045,b:.035,h:.30,l:-.05},{x:.12,b:.02,h:.19,l:.04},{x:.26,b:.006,h:.12,l:-.02},
+      {x:.53,b:.002,h:.08,l:0},{x:.71,b:.01,h:.2,l:.03},{x:.84,b:.07,h:.54,l:.07},{x:.94,b:.03,h:.38,l:-.04}
+    ];
+    var BIRDS = [{x:.12,y:.2,s:1,v:.018,p:0},{x:.04,y:.26,s:.8,v:.016,p:1.7},{x:-.04,y:.16,s:.65,v:.017,p:3.1}];
+    function rng(seed){ return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+    function size(){
+      var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var R = rng(17), n = Math.round(W * H / 1500); stars = [];
+      for (var i = 0; i < n; i++) stars.push({x:R()*W, y:R()*H*.5, r:R()*1.1+.3, p:R()*6.283, s:.5+R()*1.6});
+    }
+    function palm(x, base, h, lean){
+      var tx = x + lean * h, ty = base - h;
+      ctx.strokeStyle = INK; ctx.lineCap = 'round';
+      ctx.lineWidth = Math.max(1.4, h * .032);
+      ctx.beginPath(); ctx.moveTo(x, base); ctx.quadraticCurveTo(x + lean * h * .15, base - h * .55, tx, ty); ctx.stroke();
+      var L = h * .3, n = 15;
+      ctx.lineWidth = Math.max(1, h * .016);
+      for (var i = 0; i < n; i++){
+        var a = Math.PI * (1.02 + .96 * i / (n - 1));
+        var len = L * (.78 + .22 * Math.sin(i * 2.3));
+        var ex = tx + Math.cos(a) * len, ey = ty + Math.sin(a) * len * .72 + len * .2;
+        var cx = tx + Math.cos(a) * len * .55, cy = ty + Math.sin(a) * len * .78;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(cx, cy, ex, ey); ctx.stroke();
+      }
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(tx, ty, h * .04, h * .028, 0, 0, 6.283); ctx.fill();
+    }
+    function cabin(x, base, h){
+      var w = h * 1.3;
+      var glow = ctx.createRadialGradient(x, base - h * .35, 1, x, base - h * .35, h * 1.4);
+      glow.addColorStop(0, 'rgba(255,183,101,.38)'); glow.addColorStop(1, 'rgba(255,183,101,0)');
+      ctx.fillStyle = glow; ctx.fillRect(x - h * 1.5, base - h * 1.8, h * 3, h * 2.1);
+      ctx.fillStyle = INK;
+      ctx.fillRect(x - w * .62, base - h * .08, w * 1.24, h * .08);
+      ctx.fillRect(x - w * .58, base - h * .02, h * .03, h * .14);
+      ctx.fillRect(x + w * .56, base - h * .02, h * .03, h * .14);
+      ctx.beginPath(); ctx.moveTo(x - w * .55, base - h * .08); ctx.lineTo(x, base - h * 1.05); ctx.lineTo(x + w * .55, base - h * .08); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FFC27A';
+      ctx.beginPath(); ctx.moveTo(x - w * .17, base - h * .1); ctx.lineTo(x, base - h * .56); ctx.lineTo(x + w * .17, base - h * .1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,220,150,.95)';
+      for (var i = 0; i < 8; i++){
+        ctx.beginPath();
+        ctx.arc(x - w * .62 + i * w * 1.24 / 7, base - h * .16 - Math.sin(i / 7 * Math.PI) * h * .06, Math.max(1, h * .02), 0, 6.283);
+        ctx.fill();
+      }
+    }
+    function draw(t){
+      var hz = H * .7, i;
+      var g = ctx.createLinearGradient(0, 0, 0, hz);
+      g.addColorStop(0, '#0F1A35'); g.addColorStop(.36, '#2F305C'); g.addColorStop(.64, '#9C5B78'); g.addColorStop(.85, '#E98C5B'); g.addColorStop(1, '#F8C985');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz + 1);
+      ctx.fillStyle = '#FFF6E4';
+      for (i = 0; i < stars.length; i++){
+        var st = stars[i], fade = Math.max(0, 1 - st.y / (H * .5));
+        ctx.globalAlpha = fade * fade * (.55 + .45 * Math.sin(t * .001 * st.s + st.p));
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      var sx = W * .6, sr = Math.max(14, H * .085);
+      var glow = ctx.createRadialGradient(sx, hz, sr * .4, sx, hz, sr * 6);
+      glow.addColorStop(0, 'rgba(255,214,150,.55)'); glow.addColorStop(1, 'rgba(255,214,150,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, hz);
+      ctx.fillStyle = '#FFE2AE'; ctx.beginPath(); ctx.arc(sx, hz + sr * .3, sr, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#1B2A20'; ctx.beginPath(); ctx.moveTo(0, hz + 2);
+      for (var x = 0; x <= W + 6; x += 6){
+        var k = (x > W * .2 && x < W * .48) ? 2.4 : (x > W * .66 && x < W * .8 ? 1.6 : .7);
+        ctx.lineTo(x, hz - (Math.sin(x * .05) + Math.sin(x * .013 + 1) + 2) * H * .005 * k);
+      }
+      ctx.lineTo(W, hz + 2); ctx.closePath(); ctx.fill();
+      var gg = ctx.createLinearGradient(0, hz, 0, H);
+      gg.addColorStop(0, '#26362A'); gg.addColorStop(.3, '#142219'); gg.addColorStop(1, '#09120C');
+      ctx.fillStyle = gg; ctx.fillRect(0, hz, W, H - hz);
+      ctx.fillStyle = 'rgba(255,205,140,.22)';
+      ctx.fillRect(sx - sr * 1.8, hz + H * .025, sr * 3.6, 1.5);
+      ctx.fillRect(sx - sr * 1.1, hz + H * .045, sr * 2.2, 1.5);
+      ctx.fillRect(sx - sr * .6, hz + H * .065, sr * 1.2, 1.5);
+      for (i = 0; i < PALMS.length; i++){ var p = PALMS[i]; palm(W * p.x, hz + H * p.b, H * p.h, p.l); }
+      cabin(W * .36, hz + H * .075, H * .11);
+      ctx.strokeStyle = INK; ctx.lineCap = 'round';
+      for (i = 0; i < BIRDS.length; i++){
+        var b = BIRDS[i];
+        var fx = (((b.x + t / 1000 * b.v) % 1.25) + 1.25) % 1.25 - .12;
+        var bx = fx * W, by = b.y * H + Math.sin(t * .0006 + b.p) * H * .01;
+        var sz = H * .024 * b.s, fl = Math.sin(t * .007 + b.p * 3) * sz * .6;
+        ctx.lineWidth = Math.max(1.2, sz * .18);
+        ctx.beginPath(); ctx.moveTo(bx - sz, by - fl);
+        ctx.quadraticCurveTo(bx - sz * .4, by - sz * .25, bx, by);
+        ctx.quadraticCurveTo(bx + sz * .4, by - sz * .25, bx + sz, by - fl);
+        ctx.stroke();
+      }
+    }
+    var T0 = 6000;
+    function frame(t){ draw(t + T0); raf = requestAnimationFrame(frame); }
+    function start(){ if (running || reduce) return; running = true; raf = requestAnimationFrame(frame); }
+    function stop(){ running = false; cancelAnimationFrame(raf); }
+    size(); draw(T0);
+    if ('ResizeObserver' in window){ new ResizeObserver(function(){ size(); draw(performance.now() + T0); }).observe(cv); }
+    if (!reduce){
+      if ('IntersectionObserver' in window){ new IntersectionObserver(function(es){ if (es[0].isIntersecting) start(); else stop(); }).observe(cv); }
+      else start();
+    }
+  }
+
+  /* ---------- Precios compartidos (panel → web → pago) ---------- */
+  var prices = {azulejo:320000, canario:290000, colibri:520000};
+  var draft = {azulejo:320000, canario:290000, colibri:520000};
+  function renderPrices(flash){
+    $$('[data-price]').forEach(function(el){
+      var v = cop(prices[el.dataset.price]);
+      if (el.textContent !== v){ el.textContent = v; if (flash){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
+    });
+    var tot = $('#co-total'), tv = cop(prices.colibri * 2);
+    if (tot.textContent !== tv){ tot.textContent = tv; if (flash){ tot.classList.remove('flash'); void tot.offsetWidth; tot.classList.add('flash'); } }
+  }
+
+  /* ---------- Calendario ---------- */
+  var BOOK = {
+    azulejo: [{s:1,n:1,src:'Airbnb'},{s:6,n:2,src:'Booking'},{s:13,n:3,src:'web'},{s:20,n:2,src:'Expedia'},{s:27,n:2,src:'web'}],
+    canario: [{s:1,n:1,src:'Booking'},{s:7,n:1,src:'web'},{s:14,n:2,src:'Airbnb'},{s:21,n:1,src:'web'},{s:28,n:1,src:'Expedia'}],
+    colibri: [{s:6,n:2,src:'Airbnb'},{s:14,n:2,src:'web'},{s:20,n:2,src:'Booking'}]
+  };
+  var NAMES = {azulejo:'Nido Azulejo', canario:'Nido Canario', colibri:'Nido Colibrí'};
+  var HOL = [2, 16], cab = 'azulejo', extra = {azulejo:[], canario:[], colibri:[]}, busy = false;
+  function nightMap(c){
+    var m = {};
+    BOOK[c].concat(extra[c]).forEach(function(b){ for (var d = b.s; d < b.s + b.n; d++) m[d] = b; });
+    return m;
+  }
+  function renderCal(){
+    var m = nightMap(cab), h = '';
+    ['L','M','M','J','V','S','D'].forEach(function(d){ h += '<div class="cal-dow" aria-hidden="true">' + d + '</div>'; });
+    for (var i = 0; i < 6; i++) h += '<div aria-hidden="true"></div>';
+    for (var d = 1; d <= 30; d++){
+      var b = m[d], hol = HOL.indexOf(d) > -1, cls = 'cal-day';
+      if (b) cls += b.src === 'web' ? ' web' : ' ota';
+      if (b && b.isNew) cls += ' new';
+      var label = b ? (b.src === 'web' ? 'Web' : b.src) : '';
+      h += '<div class="' + cls + '"><span class="cal-num">' + d + (hol ? '<i class="hol-dot"></i>' : '') + '</span>' +
+        (b ? '<span class="cal-src" aria-hidden="true">' + label + '</span>' : '') +
+        '<span class="sr">' + d + ' de noviembre' + (hol ? ', festivo' : '') + (b ? ', ocupado por ' + (b.src === 'web' ? 'su web' : b.src) : ', disponible') + '</span></div>';
+    }
+    $('#cal-grid').innerHTML = h;
+  }
+  function resetChips(){ $$('.sync-chip').forEach(function(c){ c.classList.remove('on'); }); }
+  function simulate(){
+    if (busy) return;
+    var m = nightMap(cab), s = null, order = [], k;
+    for (k = 22; k <= 29; k++) order.push(k);
+    for (k = 2; k <= 21; k++) order.push(k);
+    for (k = 0; k < order.length; k++){ if (!m[order[k]] && !m[order[k] + 1]){ s = order[k]; break; } }
+    if (s === null){ extra[cab] = []; renderCal(); toast('Calendario reiniciado. Pruebe de nuevo.'); return; }
+    Object.keys(extra).forEach(function(c){ extra[c].forEach(function(b){ b.isNew = false; }); });
+    extra[cab].push({s:s, n:2, src:'Airbnb', isNew:true});
+    renderCal(); resetChips();
+    busy = true; $('#sim-btn').disabled = true;
+    $$('.sync-chip').forEach(function(c, i){
+      setTimeout(function(){
+        c.classList.add('on');
+        if (i === 2){
+          busy = false; $('#sim-btn').disabled = false;
+          $('#sync-live').textContent = 'Reserva de Airbnb en ' + NAMES[cab] + ' del ' + s + ' al ' + (s + 2) + ' de noviembre: bloqueada en Booking, Expedia y la web.';
+        }
+      }, reduce ? 0 : 350 + i * 420);
+    });
+  }
+  function initCal(){
+    renderCal();
+    $$('#cal [role="tab"]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        cab = btn.dataset.cab;
+        $$('#cal [role="tab"]').forEach(function(x){ x.setAttribute('aria-selected', String(x === btn)); });
+        resetChips(); renderCal();
+      });
+    });
+    $('#sim-btn').addEventListener('click', simulate);
+  }
+
+  /* ---------- Pago ---------- */
+  var paid = false;
+  function payLabel(){ if (!paid){ var gw = $('input[name="gw"]:checked'); $('#co-pay').textContent = 'Pagar con ' + (gw ? gw.value : 'su pasarela'); } }
+  function initPay(){
+    $$('input[name="gw"]').forEach(function(r){ r.addEventListener('change', function(){
+      if (paid){ paid = false; $('#co-pay').disabled = false; $('#co-ok').hidden = true; }
+      payLabel();
+    }); });
+    $('#co-pay').addEventListener('click', function(){
+      if (paid) return;
+      var btn = this; btn.disabled = true; btn.textContent = 'Procesando…';
+      setTimeout(function(){ paid = true; btn.textContent = 'Pago aprobado'; $('#co-ok').hidden = false; }, reduce ? 0 : 800);
+    });
+    payLabel();
+  }
+
+  /* ---------- Solicitudes: huésped ↔ panel ---------- */
+  var reqs = [{code:'NID-2470', cab:'Canario', type:'Llevar mascota', st:'pend'}];
+  var ST = {pend:['wait','En revisión'], ok:['ok','Aprobada'], no:['no','Rechazada']};
+  function renderReqs(){
+    $('#reqs').innerHTML = reqs.slice(0, 2).map(function(r, i){
+      return '<div class="req' + (r.fresh ? ' fresh' : '') + '"><span class="req-t"><small>' + r.code + ' · ' + r.cab + '</small>' + r.type + '</span>' +
+        (r.st === 'pend' ? '<button type="button" class="btn sm accent" data-i="' + i + '">Aprobar</button>' : '<span class="pill ' + ST[r.st][0] + '">' + ST[r.st][1] + '</span>') + '</div>';
+    }).join('');
+    reqs.forEach(function(r){ r.fresh = false; });
+  }
+  function syncGuest(){
+    var mine = reqs.filter(function(r){ return r.code === 'NID-2481'; })[0]; if (!mine) return;
+    ['#gs-state', '#g-banner-pill'].forEach(function(sel){ var el = $(sel); el.className = 'pill ' + ST[mine.st][0]; el.textContent = ST[mine.st][1]; });
+  }
+  function showG(id){ ['g-view','g-opts','g-sent'].forEach(function(x){ $('#' + x).hidden = x !== id; }); }
+  function initGuest(){
+    $('#g-open').addEventListener('click', function(){ showG('g-opts'); });
+    $('#g-back').addEventListener('click', function(){ showG('g-view'); });
+    $('#g-return').addEventListener('click', function(){ showG('g-view'); });
+    $$('.ph-opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        var t = b.dataset.type;
+        reqs = reqs.filter(function(r){ return r.code !== 'NID-2481'; });
+        reqs.unshift({code:'NID-2481', cab:'Colibrí', type:t, st:'pend', fresh:true});
+        renderReqs(); syncGuest();
+        $('#gs-type').textContent = t; $('#g-banner-t').textContent = t; $('#g-banner').hidden = false;
+        showG('g-sent');
+      });
+    });
+  }
+
+  /* ---------- Panel ---------- */
+  function initPanel(){
+    function state(){ $('#price-pub').disabled = !Object.keys(draft).some(function(k){ return draft[k] !== prices[k]; }); }
+    $$('.stepper').forEach(function(st){
+      var k = st.dataset.key, out = $('output', st), b = $$('button', st);
+      function upd(){ out.textContent = cop(draft[k]); st.classList.toggle('changed', draft[k] !== prices[k]); state(); }
+      b[0].addEventListener('click', function(){ draft[k] = Math.max(100000, draft[k] - 10000); upd(); });
+      b[1].addEventListener('click', function(){ draft[k] = Math.min(2000000, draft[k] + 10000); upd(); });
+      st._upd = upd;
+    });
+    $('#price-pub').addEventListener('click', function(){
+      Object.keys(draft).forEach(function(k){ prices[k] = draft[k]; });
+      $$('.stepper').forEach(function(s){ s._upd(); });
+      renderPrices(true);
+      toast('Publicado. Mire los precios en la web y el pago.');
+    });
+    renderReqs();
+    $('#reqs').addEventListener('click', function(e){
+      var b = e.target.closest('[data-i]'); if (!b) return;
+      var r = reqs[+b.dataset.i]; r.st = 'ok';
+      renderReqs(); syncGuest();
+      toast('Solicitud ' + r.code + ' aprobada. El huésped recibe la respuesta.');
+    });
+  }
+
+  /* ---------- Estadísticas ---------- */
+  var MONTHS = [['Jun','Junio',6],['Jul','Julio',9],['Ago','Agosto',8],['Sep','Septiembre',11],['Oct','Octubre',13],['Nov','Noviembre',18]];
+  var CABS = [['Nido Azulejo','--azulejo',7],['Nido Canario','--canario',5],['Nido Colibrí','--colibri',6]];
+  function barChart(){
+    var W = 520, H = 210, m = {t:20, r:6, b:26, l:26}, iw = W - m.l - m.r, ih = H - m.t - m.b, max = 20;
+    var y = function(v){ return m.t + ih - v / max * ih; };
+    var bw = iw / MONTHS.length, barW = Math.min(44, bw * .54), r = 4, y0 = y(0);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Reservas por la web: ' + MONTHS.map(function(mm){ return mm[1] + ' ' + mm[2]; }).join(', ') + '.">';
+    [0, 10, 20].forEach(function(v){
+      s += '<line class="grid" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>';
+      s += '<text class="axis" x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    });
+    MONTHS.forEach(function(mm, i){
+      var x = m.l + i * bw + (bw - barW) / 2, yt = y(mm[2]);
+      s += '<g class="col" data-tip="&lt;b&gt;' + mm[1] + '&lt;/b&gt; · ' + mm[2] + ' reservas">';
+      s += '<path class="bar" d="M' + x + ',' + y0 + ' V' + (yt + r) + ' Q' + x + ',' + yt + ' ' + (x + r) + ',' + yt + ' H' + (x + barW - r) + ' Q' + (x + barW) + ',' + yt + ' ' + (x + barW) + ',' + (yt + r) + ' V' + y0 + ' Z"/>';
+      s += '<rect class="hit" x="' + (m.l + i * bw) + '" y="' + m.t + '" width="' + bw + '" height="' + ih + '"/></g>';
+      s += '<text class="axis" x="' + (x + barW / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + mm[0] + '</text>';
+      if (i === MONTHS.length - 1) s += '<text class="val" x="' + (x + barW / 2) + '" y="' + (yt - 8) + '" text-anchor="middle">' + mm[2] + '</text>';
+    });
+    $('#ch-month').innerHTML = s + '</svg>';
+  }
+  function cabBars(){
+    var total = CABS.reduce(function(a, c){ return a + c[2]; }, 0);
+    $('#ch-cab').innerHTML = CABS.map(function(c){
+      return '<div class="hbar" tabindex="0" data-tip="&lt;b&gt;' + c[0] + '&lt;/b&gt; · ' + c[2] + ' reservas (' + Math.round(c[2] / total * 100) + '%)">' +
+        '<span class="hb-name">' + c[0] + '</span><span class="hb-track"><span class="hb-fill" style="--w:' + (c[2] / 8 * 100) + '%;--b:var(' + c[1] + ')"></span></span><span class="hb-val">' + c[2] + '</span></div>';
+    }).join('');
+  }
+  function initTips(){
+    var box = $('#dash .tile-vis'), tip = $('#tip'), cur = null;
+    function show(el, x, y){
+      if (cur && cur !== el) cur.classList.remove('hover');
+      cur = el; el.classList.add('hover');
+      tip.innerHTML = el.getAttribute('data-tip'); tip.hidden = false;
+      var br = box.getBoundingClientRect();
+      var left = Math.min(Math.max(8, x - br.left + 14), br.width - tip.offsetWidth - 8);
+      var top = Math.max(8, y - br.top - tip.offsetHeight - 12);
+      tip.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+    }
+    function hide(){ tip.hidden = true; if (cur){ cur.classList.remove('hover'); cur = null; } }
+    box.addEventListener('pointermove', function(e){
+      var el = e.target.closest ? e.target.closest('[data-tip]') : null;
+      if (el) show(el, e.clientX, e.clientY); else hide();
+    });
+    box.addEventListener('pointerleave', hide);
+    box.addEventListener('focusin', function(e){
+      var el = e.target.closest('[data-tip]'); if (!el) return;
+      var r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top);
+    });
+    box.addEventListener('focusout', hide);
+  }
+
+  initScene();
+  initCal();
+  initPay();
+  initGuest();
+  initPanel();
+  barChart();
+  cabBars();
+  initTips();
+  renderPrices(false);
+})();
+</script>
+</body>
+</html>
